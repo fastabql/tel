@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard Susut – UP3 Nabire</title>
+<link rel="icon" href="img/logo-pln-mark.svg">
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+  <nav id="nav">
+    <div class="brand"><img src="img/logo-pln-mark.svg" alt="PLN"><div><b>Dashboard Susut</b><small>UP3 Nabire<br>Transaksi Energi Listrik</small></div></div>
+    <div class="grp">Ringkasan</div>
+    <a data-v="dash" class="on"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Dashboard</a>
+    <div class="grp">Rekap Data</div>
+    <a data-v="prod"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Produksi · PS · ST</a>
+    <a data-v="tul"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 9h16M4 14h16M9 9v11"/></svg>TUL 309</a>
+    <a data-v="pssd"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>PSSD</a>
+    <a data-v="neraca"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M5 7l-3 7a4 4 0 0 0 6 0zM19 7l-3 7a4 4 0 0 0 6 0z"/></svg>Neraca Energi</a>
+    <a data-v="rb"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>12 RB</a>
+    <a data-v="emin"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"/><path d="M12 7v5l3 3"/></svg>E-Min &amp; P2TL</a>
+    <div class="grp">Analisa</div>
+    <a data-v="eval"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg>Analisa &amp; Evaluasi</a>
+    <a data-v="kb"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 13l3-4M8 5l-2-2M16 5l2-2M12 18v.01"/></svg>Kelainan Baca</a>
+    <div class="grp">Data</div>
+    <a data-v="up"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>Upload Data</a>
+    <div class="foot">PT PLN (Persero) UP3 Nabire<br>UIW Papua &amp; Papua Barat</div>
+  </nav>
+  <div class="main">
+    <div class="top">
+      <header>
+        <div class="logos"><img class="dn" src="img/logo-danantara.svg" alt="Danantara Indonesia"><img src="img/logo-pln.svg" alt="PLN"></div>
+        <div class="ttl"><h1 id="title">Dashboard</h1><div class="crumb" id="crumb"></div></div>
+        <label>Periode <select id="period"></select></label>
+        <label>Unit <select id="unit">
+          <option value="UP3">UP3 Nabire</option>
+          <option value="KOTA">ULP Nabire Kota</option>
+          <option value="ENARO">ULP Enarotali</option>
+        </select></label>
+        <button id="xls" title="Unduh semua tabel di halaman ini sebagai Excel">Unduh Excel</button>
+      </header>
+    </div>
+    <main id="view"></main>
+  </div>
+</div>
+<div class="tip" id="tip"></div>
+<script src="js/logos.js"></script>
+<script src="js/app.js"></script>
+<script src="js/prognosa.js"></script>
+<script src="js/kelainan.js"></script>
+</body>
+</html>
